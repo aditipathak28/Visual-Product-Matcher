@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+Project Overview
+The Visual Product Matcher is a responsive, single-page web application (SPA) designed for visual search in e-commerce. It allows users to upload an image or input a URL to find visually similar products from a simulated database of over 50 items. The app includes core features like real-time results display, advanced filtering by similarity score and category, robust UX with loading states, and essential error handling. It's built on a modular architecture, ready for seamless integration with a live Machine Learning (ML) service.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+Technical Stack
+Frontend: React (Functional Components, Hooks)
+Provides a modular, component-based structure for clean, production-quality code.
 
-In the project directory, you can run:
+Styling: Tailwind CSS
+Utility-first framework ensuring rapid development of a modern, fully mobile-responsive design.
 
-### `npm start`
+State Management: React's useState
+Simple and effective state management for shared data (results, loading status).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+ML/AI Component: Simulated ML Module
+Abstraction layer for future integration with a real visual search API.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Architecture: Simulated ML Search
+To maintain a self-contained and runnable environment, the core visual search is currently simulated. Instead of communicating with an external ML endpoint (like a CLIP or Siamese Network service) to perform a vector similarity search, the application uses a mock function.
 
-### `npm test`
+This function randomly assigns high similarity scores to pre-grouped products from the static database. This approach ensures that the frontend UI, all loading states, and the result filtering logic are fully functional and built correctly, allowing for a seamless transition to a live ML API call once the dedicated backend service is fully deployed.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Project Structure
+The project utilizes a monorepo-style structure, housing both the React frontend and the Node.js/Express backend in separate folders.
 
-### `npm run build`
+visual-product-matcher/
+├── backend/
+│   ├── config/             # Backend configurations
+│   ├── data/               # Simulated product database (products.json)
+│   ├── models/             # Database models
+│   ├── node_modules/
+│   ├── routes/             # API routes (e.g., /api/search)
+│   ├── services/           # Business logic and ML integration layer
+│   ├── test-images/
+│   ├── uploads/            # Temporary file storage
+│   ├── downloadImages.js
+│   ├── package.json
+│   └── server.js           # Main backend server entry point
+├── node_modules/
+├── public/                 # Static assets for the React build
+├── src/
+│   ├── components/         # React functional components
+│   ├── .babelrc
+│   ├── App.js              # Main application component
+│   ├── index.js            # React entry point
+│   ├── index.css
+│   └── reportWebvitals.js
+├── .env                    # Environment variables
+├── .gitignore
+├── package.json            # Project dependencies
+├── postcss.config.js
+└── tailwind.config.js      # Tailwind CSS configuration
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+⚙️ Setup and Installation
+Prerequisites: Ensure Node.js (v18+) is installed.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Clone: Clone the repository and navigate to the root directory.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Install: Run npm install in the root and in the /backend directory to install dependencies for both the frontend and backend.
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Run: Start the application using your project's defined run command (typically npm start for the frontend and npm run dev for the backend).

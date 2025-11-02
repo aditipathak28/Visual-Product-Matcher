@@ -58,4 +58,4 @@ Clone: Clone the repository and navigate to the root directory.
 
 Install: Run npm install in the root and in the /backend directory to install dependencies for both the frontend and backend.
 
-Run: Start the application using your project's defined run command (typically npm start for the frontend and npm run dev for the backend).
+Run: Start the application using npm start for the frontend and npm run dev for the backend.
